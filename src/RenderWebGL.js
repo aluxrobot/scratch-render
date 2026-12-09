@@ -8,6 +8,7 @@ import BitmapSkin from './BitmapSkin';
 import PenSkin from './PenSkin';
 import SVGSkin from './SVGSkin';
 import TextBubbleSkin from './TextBubbleSkin';
+import VideoSkin from './VideoSkin';
 
 // Core Components
 import Drawable from './Drawable';
@@ -382,6 +383,16 @@ class RenderWebGL extends EventEmitter {
     }
 
     /**
+     * Create a new VideoSkin, which shows the current frame of a video and is never touched.
+     * @returns {!int} the ID for the new skin.
+     */
+    createVideoSkin () {
+        const skinId = this._nextSkinId++;
+        this._allSkins[skinId] = new VideoSkin(skinId, this);
+        return skinId;
+    }
+
+    /**
      * Create a new SVG skin using the text bubble svg creator. The rotation center
      * is always placed at the top left.
      * @param {!string} type - either "say" or "think".
@@ -431,6 +442,22 @@ class RenderWebGL extends EventEmitter {
 
         const newSkin = new BitmapSkin(skinId, this);
         newSkin.setBitmap(imgData, bitmapResolution, rotationCenter);
+        this._reskin(skinId, newSkin);
+    }
+
+    /**
+     * Update an existing video skin, or create a video skin if the previous skin was not video.
+     * @param {!int} skinId the ID for the skin to change.
+     * @param {?HTMLVideoElement} video - the video to show, or null to clear the skin.
+     */
+    updateVideoSkin (skinId, video) {
+        if (this._allSkins[skinId] instanceof VideoSkin) {
+            this._allSkins[skinId].setVideo(video);
+            return;
+        }
+
+        const newSkin = new VideoSkin(skinId, this);
+        newSkin.setVideo(video);
         this._reskin(skinId, newSkin);
     }
 
@@ -1372,8 +1399,8 @@ class RenderWebGL extends EventEmitter {
             const id = candidateIDs[index];
             if (id !== drawableID) {
                 const drawable = this._allDrawables[id];
-                // Text bubbles aren't considered in "touching" queries
-                if (drawable.skin instanceof TextBubbleSkin) continue;
+                // Text bubbles and videos aren't considered in "touching" queries
+                if (drawable.skin instanceof TextBubbleSkin || drawable.skin instanceof VideoSkin) continue;
                 if (drawable.skin && drawable._visible) {
                     // Update the CPU position data
                     drawable.updateCPURenderAttributes();

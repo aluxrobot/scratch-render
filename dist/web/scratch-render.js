@@ -1,8 +1,8 @@
-import Ti from "events";
-import Ii from "hull.js";
+import _i from "events";
+import Pi from "hull.js";
 import * as h from "twgl.js";
-import { loadSvgString as Pi, serializeSvgToString as vi } from "scratch-svg-renderer";
-const I = {
+import { loadSvgString as vi, serializeSvgToString as wi } from "scratch-svg-renderer";
+const P = {
   /**
    * The ID value to use for "no item" or when an object has been disposed.
    * @const {int}
@@ -28,25 +28,25 @@ const I = {
     NativeSizeChanged: "NativeSizeChanged"
   }
 };
-let Lt;
-const at = (x, t) => t ^ (x ^ t) & x - t >> 31, lt = (x, t) => x ^ (x ^ t) & x - t >> 31, q = ({ _width: x, _height: t, _colorData: e }, r, f) => r >= x || f >= t || r < 0 || f < 0 ? 0 : e[(f * x + r) * 4 + 3], et = [
+let At;
+const lt = (x, t) => t ^ (x ^ t) & x - t >> 31, Rt = (x, t) => x ^ (x ^ t) & x - t >> 31, q = ({ _width: x, _height: t, _colorData: e }, r, f) => r >= x || f >= t || r < 0 || f < 0 ? 0 : e[(f * x + r) * 4 + 3], et = [
   new Uint8ClampedArray(4),
   new Uint8ClampedArray(4),
   new Uint8ClampedArray(4),
   new Uint8ClampedArray(4)
-], $t = ({ _width: x, _height: t, _colorData: e }, r, f, E) => {
-  if (r = lt(0, at(r, x - 1)), f = lt(0, at(f, t - 1)), r >= x || f >= t || r < 0 || f < 0)
+], qt = ({ _width: x, _height: t, _colorData: e }, r, f, E) => {
+  if (r = Rt(0, lt(r, x - 1)), f = Rt(0, lt(f, t - 1)), r >= x || f >= t || r < 0 || f < 0)
     return E.fill(0);
   const a = (f * x + r) * 4, u = e[a + 3] / 255;
   return E[0] = e[a] * u, E[1] = e[a + 1] * u, E[2] = e[a + 2] * u, E[3] = e[a + 3], E;
-}, wi = ({ _width: x, _height: t, _colorData: e }, r, f, E) => {
-  r = lt(0, at(r, x - 1)), f = lt(0, at(f, t - 1));
+}, Xi = ({ _width: x, _height: t, _colorData: e }, r, f, E) => {
+  r = Rt(0, lt(r, x - 1)), f = Rt(0, lt(f, t - 1));
   const a = (f * x + r) * 4;
   return E[0] = e[a], E[1] = e[a + 1], E[2] = e[a + 2], E[3] = e[a + 3], E;
 };
-class wt {
+class Xt {
   constructor() {
-    this._width = 0, this._height = 0, this._colorData = null, this._getColor = $t, this.colorAtNearest = this.colorAtLinear = (t, e) => e.fill(0);
+    this._width = 0, this._height = 0, this._colorData = null, this._getColor = qt, this.colorAtNearest = this.colorAtLinear = (t, e) => e.fill(0);
   }
   /**
    * Update this silhouette with the bitmapData for a skin.
@@ -59,12 +59,12 @@ class wt {
     if (t instanceof ImageData)
       r = t, this._width = t.width, this._height = t.height;
     else {
-      const f = wt._updateCanvas(), E = this._width = f.width = t.width, a = this._height = f.height = t.height, u = f.getContext("2d");
+      const f = Xt._updateCanvas(), E = this._width = f.width = t.width, a = this._height = f.height = t.height, u = f.getContext("2d");
       if (!(E && a))
         return;
       u.clearRect(0, 0, E, a), u.drawImage(t, 0, 0, E, a), r = u.getImageData(0, 0, E, a);
     }
-    e ? this._getColor = wi : this._getColor = $t, this._colorData = r.data, delete this.colorAtNearest, delete this.colorAtLinear;
+    e ? this._getColor = Xi : this._getColor = qt, this._colorData = r.data, delete this.colorAtNearest, delete this.colorAtLinear;
   }
   /**
    * Sample a color from the silhouette at a given local position using
@@ -122,10 +122,10 @@ class wt {
    * @return {CanvasElement} A canvas to draw bitmap data to.
    */
   static _updateCanvas() {
-    return typeof Lt == "undefined" && (Lt = document.createElement("canvas")), Lt;
+    return typeof At == "undefined" && (At = document.createElement("canvas")), At;
   }
 }
-class P extends Ti {
+class m extends _i {
   /**
    * Create a Skin, which stores and/or generates textures for use in rendering.
    * @param {int} id - The unique ID for this Skin.
@@ -143,13 +143,13 @@ class P extends Ti {
        * @type {WebGLTexture}
        */
       u_skin: null
-    }, this._silhouette = new wt(), this.setMaxListeners(I.SKIN_SHARE_SOFT_LIMIT);
+    }, this._silhouette = new Xt(), this.setMaxListeners(P.SKIN_SHARE_SOFT_LIMIT);
   }
   /**
    * Dispose of this object. Do not use it after calling this method.
    */
   dispose() {
-    this._id = I.ID_NONE;
+    this._id = P.ID_NONE;
   }
   /**
    * @return {int} the unique ID for this Skin.
@@ -244,7 +244,7 @@ class P extends Ti {
       };
       this._emptyImageTexture = h.createTexture(t, e);
     }
-    this._rotationCenter[0] = 0, this._rotationCenter[1] = 0, this._silhouette.update(this._emptyImageData), this.emit(P.Events.WasAltered);
+    this._rotationCenter[0] = 0, this._rotationCenter[1] = 0, this._silhouette.update(this._emptyImageData), this.emit(m.Events.WasAltered);
   }
   /**
    * Does this point touch an opaque or translucent point on this skin?
@@ -271,14 +271,14 @@ class P extends Ti {
     return this._silhouette.isTouchingLinear(t);
   }
 }
-P.Events = {
+m.Events = {
   /**
    * Emitted when anything about the Skin has been altered, such as the appearance or rotation center.
    * @event Skin.event:WasAltered
    */
   WasAltered: "WasAltered"
 };
-class c extends P {
+class c extends m {
   /**
    * Create a new Bitmap Skin.
    * @extends Skin
@@ -330,7 +330,7 @@ class c extends P {
       };
       this._texture = h.createTexture(f, a);
     }
-    this._setTexture(E), this._costumeResolution = e || 2, this._textureSize = c._getBitmapSize(t), typeof r == "undefined" && (r = this.calculateRotationCenter()), this._rotationCenter[0] = r[0], this._rotationCenter[1] = r[1], this.emit(P.Events.WasAltered);
+    this._setTexture(E), this._costumeResolution = e || 2, this._textureSize = c._getBitmapSize(t), typeof r == "undefined" && (r = this.calculateRotationCenter()), this._rotationCenter[0] = r[0], this._rotationCenter[1] = r[1], this.emit(m.Events.WasAltered);
   }
   /**
    * @param {ImageData|HTMLImageElement|HTMLCanvasElement|HTMLVideoElement} bitmapData - bitmap data to inspect.
@@ -341,7 +341,7 @@ class c extends P {
     return t instanceof HTMLImageElement ? [t.naturalWidth || t.width, t.naturalHeight || t.height] : t instanceof HTMLVideoElement ? [t.videoWidth || t.width, t.videoHeight || t.height] : [t.width, t.height];
   }
 }
-const Xi = `precision mediump float;
+const Mi = `precision mediump float;
 
 #ifdef DRAW_MODE_line
 uniform vec2 u_stageSize;
@@ -416,7 +416,7 @@ void main() {
 	v_texCoord = a_texCoord;
 	#endif
 }
-`, Mi = `precision mediump float;
+`, yi = `precision mediump float;
 
 #ifdef DRAW_MODE_silhouette
 uniform vec4 u_silhouetteColor;
@@ -704,7 +704,7 @@ class B {
       e & 1 << R && f.push(`#define ENABLE_${B.EFFECTS[R]}`);
     const E = `${f.join(`
 `)}
-`, a = E + Xi, u = E + Mi;
+`, a = E + Mi, u = E + yi;
     return h.createProgramInfo(this._gl, [a, u]);
   }
 }
@@ -786,11 +786,11 @@ B.DRAW_MODE = {
    */
   background: "background"
 };
-const At = {
+const ht = {
   color4f: [0, 0, 1, 1],
   diameter: 1
 }, Z = [0, 0, 0, 0];
-class yi extends P {
+class Oi extends m {
   /**
    * Create a Skin which implements a Scratch pen layer.
    * @param {int} id - The unique ID for this Skin.
@@ -825,13 +825,13 @@ class yi extends P {
       }
     });
     const r = 0;
-    this._lineShader = this._renderer._shaderManager.getShader(B.DRAW_MODE.line, r), this.onNativeSizeChanged = this.onNativeSizeChanged.bind(this), this._renderer.on(I.Events.NativeSizeChanged, this.onNativeSizeChanged), this._setCanvasSize(e.getNativeSize());
+    this._lineShader = this._renderer._shaderManager.getShader(B.DRAW_MODE.line, r), this.onNativeSizeChanged = this.onNativeSizeChanged.bind(this), this._renderer.on(P.Events.NativeSizeChanged, this.onNativeSizeChanged), this._setCanvasSize(e.getNativeSize());
   }
   /**
    * Dispose of this object. Do not use it after calling this method.
    */
   dispose() {
-    this._renderer.removeListener(I.Events.NativeSizeChanged, this.onNativeSizeChanged), this._renderer.gl.deleteTexture(this._texture), this._texture = null, super.dispose();
+    this._renderer.removeListener(P.Events.NativeSizeChanged, this.onNativeSizeChanged), this._renderer.gl.deleteTexture(this._texture), this._texture = null, super.dispose();
   }
   /**
    * @return {Array<number>} the "native" size, in texels, of this skin. [width, height]
@@ -876,7 +876,7 @@ class yi extends P {
    * @param {number} y1 - the Y coordinate of the end of the line.
    */
   drawLine(t, e, r, f, E) {
-    const a = t.diameter || At.diameter, u = a === 1 || a === 3 ? 0.5 : 0;
+    const a = t.diameter || ht.diameter, u = a === 1 || a === 3 ? 0.5 : 0;
     this._drawLineOnBuffer(
       t,
       e + u,
@@ -931,11 +931,11 @@ class yi extends P {
   _drawLineOnBuffer(t, e, r, f, E) {
     const a = this._renderer.gl, u = this._lineShader;
     this._renderer.enterDrawRegion(this._lineOnBufferDrawRegionId);
-    const R = t.color4f || At.color4f;
+    const R = t.color4f || ht.color4f;
     Z[0] = R[0] * R[3], Z[1] = R[1] * R[3], Z[2] = R[2] * R[3], Z[3] = R[3];
     const T = f - e, _ = E - r, L = Math.sqrt(T * T + _ * _), b = {
       u_lineColor: Z,
-      u_lineThickness: t.diameter || At.diameter,
+      u_lineThickness: t.diameter || ht.diameter,
       u_lineLength: L,
       u_penPoints: [e, -r, T, -_]
     };
@@ -999,8 +999,8 @@ class yi extends P {
     }
   }
 }
-const Oi = 2048, qt = 8;
-class ht extends P {
+const Gi = 2048, Zt = 8;
+class Ct extends m {
   /**
    * Create a new SVG skin.
    * @param {!int} id - The ID for this Skin.
@@ -1055,7 +1055,7 @@ class ht extends P {
    * @return {WebGLTexture} The GL texture representation of this skin when drawing at the given scale.
    */
   getTexture(t) {
-    const e = t ? Math.max(Math.abs(t[0]), Math.abs(t[1])) : 100, r = Math.min(e / 100, this._maxTextureScale), f = Math.max(Math.ceil(Math.log2(r)) + qt, 0), E = Math.pow(2, f - qt);
+    const e = t ? Math.max(Math.abs(t[0]), Math.abs(t[1])) : 100, r = Math.min(e / 100, this._maxTextureScale), f = Math.max(Math.ceil(Math.log2(r)) + Zt, 0), E = Math.pow(2, f - Zt);
     return this._svgImageLoaded && !this._scaledMIPs[f] && (this._scaledMIPs[f] = this.createMIP(E)), this._scaledMIPs[f] || super.getTexture();
   }
   /**
@@ -1072,7 +1072,7 @@ class ht extends P {
    * @fires Skin.event:WasAltered
    */
   setSVG(t, e) {
-    const r = Pi(t), f = vi(
+    const r = vi(t), f = wi(
       r,
       !0
       /* shouldInjectFonts */
@@ -1086,24 +1086,24 @@ class ht extends P {
       }
       const T = Math.ceil(Math.max(u, R));
       let _ = 2;
-      for (_; T * _ <= Oi; _ *= 2)
+      for (_; T * _ <= Gi; _ *= 2)
         this._maxTextureScale = _;
-      this.resetMIPs(), typeof e == "undefined" && (e = this.calculateRotationCenter()), this._rotationCenter[0] = e[0] - E, this._rotationCenter[1] = e[1] - a, this._svgImageLoaded = !0, this.emit(P.Events.WasAltered);
+      this.resetMIPs(), typeof e == "undefined" && (e = this.calculateRotationCenter()), this._rotationCenter[0] = e[0] - E, this._rotationCenter[1] = e[1] - a, this._svgImageLoaded = !0, this.emit(m.Events.WasAltered);
     }, this._svgImage.src = `data:image/svg+xml;utf8,${encodeURIComponent(f)}`;
   }
 }
-var Rt = typeof globalThis != "undefined" ? globalThis : typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : {};
-function Xt(x) {
+var ut = typeof globalThis != "undefined" ? globalThis : typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : {};
+function Mt(x) {
   return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x.default : x;
 }
-var Mt = 0, _i = -3;
+var yt = 0, Li = -3;
 function d() {
   this.table = new Uint16Array(16), this.trans = new Uint16Array(288);
 }
-function Gi(x, t) {
+function ki(x, t) {
   this.source = x, this.sourceIndex = 0, this.tag = 0, this.bitcount = 0, this.dest = t, this.destLen = 0, this.ltree = new d(), this.dtree = new d();
 }
-var Li = new d(), Ai = new d(), yt = new Uint8Array(30), Ot = new Uint16Array(30), hi = new Uint8Array(30), Ci = new Uint16Array(30), ki = new Uint8Array([
+var Ai = new d(), hi = new d(), Ot = new Uint8Array(30), Gt = new Uint16Array(30), Ci = new Uint8Array(30), bi = new Uint16Array(30), Fi = new Uint8Array([
   16,
   17,
   18,
@@ -1123,15 +1123,15 @@ var Li = new d(), Ai = new d(), yt = new Uint8Array(30), Ot = new Uint16Array(30
   14,
   1,
   15
-]), Zt = new d(), X = new Uint8Array(320);
-function bi(x, t, e, r) {
+]), Jt = new d(), X = new Uint8Array(320);
+function Si(x, t, e, r) {
   var f, E;
   for (f = 0; f < e; ++f) x[f] = 0;
   for (f = 0; f < 30 - e; ++f) x[f + e] = f / e | 0;
   for (E = r, f = 0; f < 30; ++f)
     t[f] = E, E += 1 << x[f];
 }
-function Fi(x, t) {
+function Hi(x, t) {
   var e;
   for (e = 0; e < 7; ++e) x.table[e] = 0;
   for (x.table[7] = 24, x.table[8] = 152, x.table[9] = 112, e = 0; e < 24; ++e) x.trans[e] = 256 + e;
@@ -1141,17 +1141,17 @@ function Fi(x, t) {
   for (e = 0; e < 5; ++e) t.table[e] = 0;
   for (t.table[5] = 32, e = 0; e < 32; ++e) t.trans[e] = e;
 }
-var Jt = new Uint16Array(16);
-function Ct(x, t, e, r) {
+var Yt = new Uint16Array(16);
+function bt(x, t, e, r) {
   var f, E;
   for (f = 0; f < 16; ++f) x.table[f] = 0;
   for (f = 0; f < r; ++f) x.table[t[e + f]]++;
   for (x.table[0] = 0, E = 0, f = 0; f < 16; ++f)
-    Jt[f] = E, E += x.table[f];
+    Yt[f] = E, E += x.table[f];
   for (f = 0; f < r; ++f)
-    t[e + f] && (x.trans[Jt[t[e + f]]++] = f);
+    t[e + f] && (x.trans[Yt[t[e + f]]++] = f);
 }
-function Hi(x) {
+function zi(x) {
   x.bitcount-- || (x.tag = x.source[x.sourceIndex++], x.bitcount = 7);
   var t = x.tag & 1;
   return x.tag >>>= 1, t;
@@ -1164,7 +1164,7 @@ function M(x, t, e) {
   var r = x.tag & 65535 >>> 16 - t;
   return x.tag >>>= t, x.bitcount -= t, r + e;
 }
-function mt(x, t) {
+function It(x, t) {
   for (; x.bitcount < 24; )
     x.tag |= x.source[x.sourceIndex++] << x.bitcount, x.bitcount += 8;
   var e = 0, r = 0, f = 0, E = x.tag;
@@ -1173,15 +1173,15 @@ function mt(x, t) {
   while (r >= 0);
   return x.tag = E, x.bitcount -= f, t.trans[e + r];
 }
-function zi(x, t, e) {
+function Wi(x, t, e) {
   var r, f, E, a, u, R;
   for (r = M(x, 5, 257), f = M(x, 5, 1), E = M(x, 4, 4), a = 0; a < 19; ++a) X[a] = 0;
   for (a = 0; a < E; ++a) {
     var T = M(x, 3, 0);
-    X[ki[a]] = T;
+    X[Fi[a]] = T;
   }
-  for (Ct(Zt, X, 0, 19), u = 0; u < r + f; ) {
-    var _ = mt(x, Zt);
+  for (bt(Jt, X, 0, 19), u = 0; u < r + f; ) {
+    var _ = It(x, Jt);
     switch (_) {
       case 16:
         var L = X[u - 1];
@@ -1201,73 +1201,73 @@ function zi(x, t, e) {
         break;
     }
   }
-  Ct(t, X, 0, r), Ct(e, X, r, f);
+  bt(t, X, 0, r), bt(e, X, r, f);
 }
-function Yt(x, t, e) {
+function Qt(x, t, e) {
   for (; ; ) {
-    var r = mt(x, t);
+    var r = It(x, t);
     if (r === 256)
-      return Mt;
+      return yt;
     if (r < 256)
       x.dest[x.destLen++] = r;
     else {
       var f, E, a, u;
-      for (r -= 257, f = M(x, yt[r], Ot[r]), E = mt(x, e), a = x.destLen - M(x, hi[E], Ci[E]), u = a; u < a + f; ++u)
+      for (r -= 257, f = M(x, Ot[r], Gt[r]), E = It(x, e), a = x.destLen - M(x, Ci[E], bi[E]), u = a; u < a + f; ++u)
         x.dest[x.destLen++] = x.dest[u];
     }
   }
 }
-function Wi(x) {
+function ji(x) {
   for (var t, e, r; x.bitcount > 8; )
     x.sourceIndex--, x.bitcount -= 8;
   if (t = x.source[x.sourceIndex + 1], t = 256 * t + x.source[x.sourceIndex], e = x.source[x.sourceIndex + 3], e = 256 * e + x.source[x.sourceIndex + 2], t !== (~e & 65535))
-    return _i;
+    return Li;
   for (x.sourceIndex += 4, r = t; r; --r)
     x.dest[x.destLen++] = x.source[x.sourceIndex++];
-  return x.bitcount = 0, Mt;
+  return x.bitcount = 0, yt;
 }
-function ji(x, t) {
-  var e = new Gi(x, t), r, f, E;
+function $i(x, t) {
+  var e = new ki(x, t), r, f, E;
   do {
-    switch (r = Hi(e), f = M(e, 2, 0), f) {
+    switch (r = zi(e), f = M(e, 2, 0), f) {
       case 0:
-        E = Wi(e);
+        E = ji(e);
         break;
       case 1:
-        E = Yt(e, Li, Ai);
+        E = Qt(e, Ai, hi);
         break;
       case 2:
-        zi(e, e.ltree, e.dtree), E = Yt(e, e.ltree, e.dtree);
+        Wi(e, e.ltree, e.dtree), E = Qt(e, e.ltree, e.dtree);
         break;
       default:
-        E = _i;
+        E = Li;
     }
-    if (E !== Mt)
+    if (E !== yt)
       throw new Error("Data error");
   } while (!r);
   return e.destLen < e.dest.length ? typeof e.dest.slice == "function" ? e.dest.slice(0, e.destLen) : e.dest.subarray(0, e.destLen) : e.dest;
 }
-Fi(Li, Ai);
-bi(yt, Ot, 4, 3);
-bi(hi, Ci, 2, 1);
-yt[28] = 0;
-Ot[28] = 258;
-var $i = ji;
-const qi = new Uint8Array(new Uint32Array([305419896]).buffer)[0] === 18, Qt = (x, t, e) => {
+Hi(Ai, hi);
+Si(Ot, Gt, 4, 3);
+Si(Ci, bi, 2, 1);
+Ot[28] = 0;
+Gt[28] = 258;
+var qi = $i;
+const Zi = new Uint8Array(new Uint32Array([305419896]).buffer)[0] === 18, ct = (x, t, e) => {
   let r = x[t];
   x[t] = x[e], x[e] = r;
-}, Zi = (x) => {
+}, Ji = (x) => {
   const t = x.length;
   for (let e = 0; e < t; e += 4)
-    Qt(x, e, e + 3), Qt(x, e + 1, e + 2);
-}, Ji = (x) => {
-  qi && Zi(x);
+    ct(x, e, e + 3), ct(x, e + 1, e + 2);
+}, Yi = (x) => {
+  Zi && Ji(x);
 };
-var Yi = {
-  swap32LE: Ji
+var Qi = {
+  swap32LE: Yi
 };
-const ct = $i, { swap32LE: Qi } = Yi, Gt = 11, W = 5, ci = Gt - W, oi = 65536 >> Gt, di = 1 << ci, te = di - 1, Et = 2, ie = 1 << W, bt = ie - 1, Si = 65536 >> W, ee = 1024 >> W, re = Si + ee, ne = re, fe = 32, se = ne + fe, Ee = 1 << Et;
-class xe {
+const ot = qi, { swap32LE: ci } = Qi, kt = 11, W = 5, oi = kt - W, di = 65536 >> kt, te = 1 << oi, ie = te - 1, xt = 2, ee = 1 << W, St = ee - 1, Bi = 65536 >> W, re = 1024 >> W, ne = Bi + re, fe = ne, se = 32, Ee = fe + se, xe = 1 << xt;
+class ae {
   constructor(t) {
     const e = typeof t.readUInt32BE == "function" && typeof t.slice == "function";
     if (e || t instanceof Uint8Array) {
@@ -1278,18 +1278,18 @@ class xe {
         const f = new DataView(t.buffer);
         this.highStart = f.getUint32(0, !0), this.errorValue = f.getUint32(4, !0), r = f.getUint32(8, !0), t = t.subarray(12);
       }
-      t = ct(t, new Uint8Array(r)), t = ct(t, new Uint8Array(r)), Qi(t), this.data = new Uint32Array(t.buffer);
+      t = ot(t, new Uint8Array(r)), t = ot(t, new Uint8Array(r)), ci(t), this.data = new Uint32Array(t.buffer);
     } else
       ({ data: this.data, highStart: this.highStart, errorValue: this.errorValue } = t);
   }
   get(t) {
     let e;
-    return t < 0 || t > 1114111 ? this.errorValue : t < 55296 || t > 56319 && t <= 65535 ? (e = (this.data[t >> W] << Et) + (t & bt), this.data[e]) : t <= 65535 ? (e = (this.data[Si + (t - 55296 >> W)] << Et) + (t & bt), this.data[e]) : t < this.highStart ? (e = this.data[se - oi + (t >> Gt)], e = this.data[e + (t >> W & te)], e = (e << Et) + (t & bt), this.data[e]) : this.data[this.data.length - Ee];
+    return t < 0 || t > 1114111 ? this.errorValue : t < 55296 || t > 56319 && t <= 65535 ? (e = (this.data[t >> W] << xt) + (t & St), this.data[e]) : t <= 65535 ? (e = (this.data[Bi + (t - 55296 >> W)] << xt) + (t & St), this.data[e]) : t < this.highStart ? (e = this.data[Ee - di + (t >> kt)], e = this.data[e + (t >> W & ie)], e = (e << xt) + (t & St), this.data[e]) : this.data[this.data.length - xe];
   }
 }
-var ae = xe;
-const le = /* @__PURE__ */ Xt(ae);
-var Bi = {};
+var le = ae;
+const Re = /* @__PURE__ */ Mt(le);
+var Ki = {};
 (function(x) {
   var t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   (function(e) {
@@ -1316,8 +1316,8 @@ var Bi = {};
       var it = A.length;
       w = A.charAt(it - 2) === "=" ? 2 : A.charAt(it - 1) === "=" ? 1 : 0, V = new r(A.length * 3 / 4 - w), N = w > 0 ? A.length - 4 : A.length;
       var k = 0;
-      function $(mi) {
-        V[k++] = mi;
+      function $(Ii) {
+        V[k++] = Ii;
       }
       for (C = 0, p = 0; C < N; C += 4, p += 3)
         D = L(A.charAt(C)) << 18 | L(A.charAt(C + 1)) << 12 | L(A.charAt(C + 2)) << 6 | L(A.charAt(C + 3)), $((D & 16711680) >> 16), $((D & 65280) >> 8), $(D & 255);
@@ -1345,10 +1345,10 @@ var Bi = {};
     }
     e.toByteArray = b, e.fromByteArray = S;
   })(x);
-})(Bi);
-const Re = /* @__PURE__ */ Xt(Bi);
-var Ki = {};
-const ue = 5, ot = 12, Te = 13, _e = 16, Le = 17, Ae = 22, dt = 28, ti = 31, he = 33, xt = 34, Ce = 35, St = 36, It = 37, Ui = 38, be = 39, Se = 40, Y = 41, Be = 42, n = 0, s = 1, U = 2, gi = 3, l = 4, Ke = [
+})(Ki);
+const ue = /* @__PURE__ */ Mt(Ki);
+var Ui = {};
+const Te = 5, dt = 12, _e = 13, Le = 16, Ae = 17, he = 22, ti = 28, ii = 31, Ce = 33, at = 34, be = 35, Bt = 36, Pt = 37, gi = 38, Se = 39, Be = 40, Y = 41, Ke = 42, n = 0, s = 1, U = 2, Ni = 3, l = 4, Ue = [
   //OP   , CL    , CP    , QU    , GL    , NS    , EX    , SY    , IS    , PR    , PO    , NU    , AL    , HL    , ID    , IN    , HY    , BA    , BB    , B2    , ZW    , CM    , WJ    , H2    , H3    , JL    , JV    , JT    , RI    , EB    , EM    , ZWJ   , CB
   [
     l,
@@ -1372,7 +1372,7 @@ const ue = 5, ot = 12, Te = 13, _e = 16, Le = 17, Ae = 22, dt = 28, ti = 31, he 
     l,
     l,
     l,
-    gi,
+    Ni,
     l,
     l,
     l,
@@ -2506,59 +2506,59 @@ const ue = 5, ot = 12, Te = 13, _e = 16, Le = 17, Ae = 22, dt = 28, ti = 31, he 
     n
   ]
   // CB
-], Ue = Re.toByteArray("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"), ge = new le(Ue), ii = function(x) {
+], ge = ue.toByteArray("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"), Ne = new Re(ge), ei = function(x) {
   switch (x) {
-    case he:
-      return ot;
-    case be:
+    case Ce:
+      return dt;
     case Se:
     case Be:
-      return ot;
-    case Ce:
-      return ue;
+    case Ke:
+      return dt;
+    case be:
+      return Te;
     default:
       return x;
   }
-}, ei = function(x) {
+}, ri = function(x) {
   switch (x) {
-    case It:
-    case Ui:
-      return xt;
+    case Pt:
+    case gi:
+      return at;
     case Y:
-      return Ae;
+      return he;
     default:
       return x;
   }
 };
-class Bt {
+class Kt {
   constructor(t, e = !1) {
     this.position = t, this.required = e;
   }
 }
-class Ne {
+class De {
   nextCodePoint() {
     const t = this.string.charCodeAt(this.pos++), e = this.string.charCodeAt(this.pos);
     return 55296 <= t && t <= 56319 && 56320 <= e && e <= 57343 ? (this.pos++, (t - 55296) * 1024 + (e - 56320) + 65536) : t;
   }
   nextCharClass() {
-    return ii(ge.get(this.nextCodePoint()));
+    return ei(Ne.get(this.nextCodePoint()));
   }
   getSimpleBreak() {
     switch (this.nextClass) {
       case Y:
         return !1;
-      case xt:
-      case It:
-      case Ui:
-        return this.curClass = xt, !1;
-      case St:
-        return this.curClass = St, !1;
+      case at:
+      case Pt:
+      case gi:
+        return this.curClass = at, !1;
+      case Bt:
+        return this.curClass = Bt, !1;
     }
     return null;
   }
   getPairTableBreak(t) {
     let e = !1;
-    switch (Ke[this.curClass][this.nextClass]) {
+    switch (Ue[this.curClass][this.nextClass]) {
       case n:
         e = !0;
         break;
@@ -2569,42 +2569,42 @@ class Ne {
         if (e = t === Y, !e)
           return e = !1, e;
         break;
-      case gi:
+      case Ni:
         if (t !== Y) return e;
         break;
     }
-    return this.LB8a && (e = !1), this.LB21a && (this.curClass === _e || this.curClass === Le) ? (e = !1, this.LB21a = !1) : this.LB21a = this.curClass === Te, this.curClass === dt ? (this.LB30a++, this.LB30a == 2 && this.nextClass === dt && (e = !0, this.LB30a = 0)) : this.LB30a = 0, this.curClass = this.nextClass, e;
+    return this.LB8a && (e = !1), this.LB21a && (this.curClass === Le || this.curClass === Ae) ? (e = !1, this.LB21a = !1) : this.LB21a = this.curClass === _e, this.curClass === ti ? (this.LB30a++, this.LB30a == 2 && this.nextClass === ti && (e = !0, this.LB30a = 0)) : this.LB30a = 0, this.curClass = this.nextClass, e;
   }
   nextBreak() {
     if (this.curClass == null) {
       let t = this.nextCharClass();
-      this.curClass = ei(t), this.nextClass = t, this.LB8a = t === ti, this.LB30a = 0;
+      this.curClass = ri(t), this.nextClass = t, this.LB8a = t === ii, this.LB30a = 0;
     }
     for (; this.pos < this.string.length; ) {
       this.lastPos = this.pos;
       const t = this.nextClass;
-      if (this.nextClass = this.nextCharClass(), this.curClass === xt || this.curClass === St && this.nextClass !== It)
-        return this.curClass = ei(ii(this.nextClass)), new Bt(this.lastPos, !0);
+      if (this.nextClass = this.nextCharClass(), this.curClass === at || this.curClass === Bt && this.nextClass !== Pt)
+        return this.curClass = ri(ei(this.nextClass)), new Kt(this.lastPos, !0);
       let e = this.getSimpleBreak();
-      if (e === null && (e = this.getPairTableBreak(t)), this.LB8a = this.nextClass === ti, e) return new Bt(this.lastPos);
+      if (e === null && (e = this.getPairTableBreak(t)), this.LB8a = this.nextClass === ii, e) return new Kt(this.lastPos);
     }
-    return this.lastPos < this.string.length ? (this.lastPos = this.string.length, new Bt(this.string.length)) : null;
+    return this.lastPos < this.string.length ? (this.lastPos = this.string.length, new Kt(this.string.length)) : null;
   }
   constructor(t) {
     this.string = t, this.pos = 0, this.lastPos = 0, this.curClass = null, this.nextClass = null, this.LB8a = !1, this.LB21a = !1, this.LB30a = 0;
   }
 }
-Ki = Ne;
-var Ni = {}, kt = {}, Ft = {};
+Ui = De;
+var Di = {}, Ft = {}, Ht = {};
 (function(x) {
   Object.defineProperty(x, "__esModule", { value: !0 }), x.EXTENDED_PICTOGRAPHIC = x.CLUSTER_BREAK = void 0, function(t) {
     t[t.CR = 0] = "CR", t[t.LF = 1] = "LF", t[t.CONTROL = 2] = "CONTROL", t[t.EXTEND = 3] = "EXTEND", t[t.REGIONAL_INDICATOR = 4] = "REGIONAL_INDICATOR", t[t.SPACINGMARK = 5] = "SPACINGMARK", t[t.L = 6] = "L", t[t.V = 7] = "V", t[t.T = 8] = "T", t[t.LV = 9] = "LV", t[t.LVT = 10] = "LVT", t[t.OTHER = 11] = "OTHER", t[t.PREPEND = 12] = "PREPEND", t[t.E_BASE = 13] = "E_BASE", t[t.E_MODIFIER = 14] = "E_MODIFIER", t[t.ZWJ = 15] = "ZWJ", t[t.GLUE_AFTER_ZWJ = 16] = "GLUE_AFTER_ZWJ", t[t.E_BASE_GAZ = 17] = "E_BASE_GAZ";
   }(x.CLUSTER_BREAK || (x.CLUSTER_BREAK = {})), x.EXTENDED_PICTOGRAPHIC = 101;
-})(Ft);
-var Ht = {};
-Object.defineProperty(Ht, "__esModule", { value: !0 });
-const K = Ft, y = 0, Kt = 1, De = 2, Ve = 3, pe = 4;
-class me {
+})(Ht);
+var zt = {};
+Object.defineProperty(zt, "__esModule", { value: !0 });
+const K = Ht, y = 0, Ut = 1, Ve = 2, pe = 3, me = 4;
+class Ie {
   /**
    * Check if the the character at the position {pos} of the string is surrogate
    * @param str {string}
@@ -2654,13 +2654,13 @@ class me {
     }) && [K.CLUSTER_BREAK.PREPEND, K.CLUSTER_BREAK.REGIONAL_INDICATOR].indexOf(T) === -1)
       return u.filter(function(A) {
         return A === K.CLUSTER_BREAK.REGIONAL_INDICATOR;
-      }).length % 2 === 1 ? Ve : pe;
+      }).length % 2 === 1 ? pe : me;
     if (T === K.CLUSTER_BREAK.CR && _ === K.CLUSTER_BREAK.LF)
       return y;
     if (T === K.CLUSTER_BREAK.CONTROL || T === K.CLUSTER_BREAK.CR || T === K.CLUSTER_BREAK.LF)
-      return Kt;
+      return Ut;
     if (_ === K.CLUSTER_BREAK.CONTROL || _ === K.CLUSTER_BREAK.CR || _ === K.CLUSTER_BREAK.LF)
-      return Kt;
+      return Ut;
     if (T === K.CLUSTER_BREAK.L && (_ === K.CLUSTER_BREAK.L || _ === K.CLUSTER_BREAK.V || _ === K.CLUSTER_BREAK.LV || _ === K.CLUSTER_BREAK.LVT))
       return y;
     if ((T === K.CLUSTER_BREAK.LV || T === K.CLUSTER_BREAK.V) && (_ === K.CLUSTER_BREAK.V || _ === K.CLUSTER_BREAK.T))
@@ -2676,13 +2676,13 @@ class me {
     const S = R.slice(0, -1).lastIndexOf(K.EXTENDED_PICTOGRAPHIC);
     return S !== -1 && R[S] === K.EXTENDED_PICTOGRAPHIC && u.slice(S + 1, -2).every(function(A) {
       return A === K.CLUSTER_BREAK.EXTEND;
-    }) && T === K.CLUSTER_BREAK.ZWJ && L === K.EXTENDED_PICTOGRAPHIC ? y : e.indexOf(K.CLUSTER_BREAK.REGIONAL_INDICATOR) !== -1 ? De : T === K.CLUSTER_BREAK.REGIONAL_INDICATOR && _ === K.CLUSTER_BREAK.REGIONAL_INDICATOR ? y : Kt;
+    }) && T === K.CLUSTER_BREAK.ZWJ && L === K.EXTENDED_PICTOGRAPHIC ? y : e.indexOf(K.CLUSTER_BREAK.REGIONAL_INDICATOR) !== -1 ? Ve : T === K.CLUSTER_BREAK.REGIONAL_INDICATOR && _ === K.CLUSTER_BREAK.REGIONAL_INDICATOR ? y : Ut;
   }
 }
-Ht.default = me;
-var zt = {};
-Object.defineProperty(zt, "__esModule", { value: !0 });
-class Ie {
+zt.default = Ie;
+var Wt = {};
+Object.defineProperty(Wt, "__esModule", { value: !0 });
+class Pe {
   constructor(t, e) {
     this._index = 0, this._str = t, this._nextBreak = e;
   }
@@ -2702,12 +2702,12 @@ class Ie {
     return { value: void 0, done: !0 };
   }
 }
-zt.default = Ie;
-var Di = Rt && Rt.__importDefault || function(x) {
+Wt.default = Pe;
+var Vi = ut && ut.__importDefault || function(x) {
   return x && x.__esModule ? x : { default: x };
 };
-Object.defineProperty(kt, "__esModule", { value: !0 });
-const i = Ft, rt = Di(Ht), Pe = Di(zt);
+Object.defineProperty(Ft, "__esModule", { value: !0 });
+const i = Ht, rt = Vi(zt), ve = Vi(Wt);
 class O {
   /**
    * Returns the next grapheme break in the string after the given index
@@ -2749,7 +2749,7 @@ class O {
    * @returns {GraphemerIterator}
    */
   iterateGraphemes(t) {
-    return new Pe.default(t, O.nextBreak);
+    return new ve.default(t, O.nextBreak);
   }
   /**
    * Returns the number of grapheme clusters in the given string
@@ -7073,20 +7073,20 @@ class O {
     return i.CLUSTER_BREAK.OTHER;
   }
 }
-kt.default = O;
-var ve = Rt && Rt.__importDefault || function(x) {
+Ft.default = O;
+var we = ut && ut.__importDefault || function(x) {
   return x && x.__esModule ? x : { default: x };
 };
-Object.defineProperty(Ni, "__esModule", { value: !0 });
-const we = ve(kt);
-var Xe = Ni.default = we.default;
-class Me {
+Object.defineProperty(Di, "__esModule", { value: !0 });
+const Xe = we(Ft);
+var Me = Di.default = Xe.default;
+class ye {
   /**
    * Construct a text wrapper which will measure text using the specified measurement provider.
    * @param {MeasurementProvider} measurementProvider - a helper object to provide text measurement services.
    */
   constructor(t) {
-    this._measurementProvider = t, this._cache = {}, this._graphemer = new Xe();
+    this._measurementProvider = t, this._cache = {}, this._graphemer = new Me();
   }
   /**
    * Wrap the provided text into lines restricted to a maximum width. See Unicode Standard Annex (UAX) #14.
@@ -7099,7 +7099,7 @@ class Me {
     const r = `${t}-${e}`;
     if (this._cache[r])
       return this._cache[r];
-    const f = this._measurementProvider.beginMeasurementSession(), E = new Ki(e);
+    const f = this._measurementProvider.beginMeasurementSession(), E = new Ui(e);
     let a = 0, u, R = null;
     const T = [];
     try {
@@ -7139,7 +7139,7 @@ class Me {
     return a && E.push(a), this._measurementProvider.endMeasurementSession(r), E.length > 0 ? E : [""];
   }
 }
-class ye {
+class Oe {
   /**
    * @param {CanvasRenderingContext2D} ctx - provides a canvas rendering context
    * with 'font' set to the text style of the text to be wrapped.
@@ -7194,7 +7194,7 @@ const g = {
     TEXT_FILL: "#575E75"
   }
 };
-class nt extends P {
+class nt extends m {
   /**
    * Create a new text bubble skin.
    * @param {!int} id - The ID for this Skin.
@@ -7203,7 +7203,7 @@ class nt extends P {
    * @extends Skin
    */
   constructor(t, e) {
-    super(t), this._renderer = e, this._canvas = document.createElement("canvas"), this._size = [0, 0], this._renderedScale = 0, this._lines = [], this._textAreaSize = { width: 0, height: 0 }, this._bubbleType = "", this._pointsLeft = !1, this._textDirty = !0, this._textureDirty = !0, this.measurementProvider = new ye(this._canvas.getContext("2d")), this.textWrapper = new Me(this.measurementProvider), this._restyleCanvas();
+    super(t), this._renderer = e, this._canvas = document.createElement("canvas"), this._size = [0, 0], this._renderedScale = 0, this._lines = [], this._textAreaSize = { width: 0, height: 0 }, this._bubbleType = "", this._pointsLeft = !1, this._textDirty = !0, this._textureDirty = !0, this.measurementProvider = new Oe(this._canvas.getContext("2d")), this.textWrapper = new ye(this.measurementProvider), this._restyleCanvas();
   }
   /**
    * Dispose of this object. Do not use it after calling this method.
@@ -7224,7 +7224,7 @@ class nt extends P {
    * @param {!boolean} pointsLeft - which side the bubble is pointing.
    */
   setTextBubble(t, e, r) {
-    this._text = e, this._bubbleType = t, this._pointsLeft = r, this._textDirty = !0, this._textureDirty = !0, this.emit(P.Events.WasAltered);
+    this._text = e, this._bubbleType = t, this._pointsLeft = r, this._textDirty = !0, this._textureDirty = !0, this.emit(m.Events.WasAltered);
   }
   /**
    * Re-style the canvas after resizing it. This is necessary to ensure proper text measurement.
@@ -7293,7 +7293,76 @@ class nt extends P {
     return this._texture;
   }
 }
-class m {
+class ft extends m {
+  /**
+   * Create a new Video Skin.
+   * @extends Skin
+   * @param {!int} id - The ID for this Skin.
+   * @param {!RenderWebGL} renderer - The renderer which will use this skin.
+   */
+  constructor(t, e) {
+    super(t), this._renderer = e, this._textureSize = [0, 0];
+  }
+  /**
+   * Dispose of this object. Do not use it after calling this method.
+   */
+  dispose() {
+    this._deleteTexture(), super.dispose();
+  }
+  /**
+   * @return {Array<number>} the "native" size, in texels, of this skin.
+   */
+  get size() {
+    return this._textureSize;
+  }
+  /**
+   * @param {?Array<Number>} scale - The screen-space scaling factors.
+   * @param {Drawable} drawable - The drawable that this skin's texture will be applied to.
+   * @return {boolean} Always false: camera frames are scaled to the stage and look blocky with nearest.
+   */
+  // eslint-disable-next-line no-unused-vars
+  useNearest(t, e) {
+    return !1;
+  }
+  /**
+   * @param {Array<number>} scale - The scaling factors to be used.
+   * @return {WebGLTexture} The GL texture representation of this skin when drawing at the given scale.
+   */
+  // eslint-disable-next-line no-unused-vars
+  getTexture(t) {
+    return this._texture;
+  }
+  /**
+   * Upload the current frame of the video, or clear the skin when no frame is available.
+   * @param {?HTMLVideoElement} video - the video to show.
+   * @fires Skin.event:WasAltered
+   */
+  setVideo(t) {
+    const e = t ? t.videoWidth : 0, r = t ? t.videoHeight : 0;
+    if (!e || !r) {
+      this._deleteTexture(), this._setSize(0, 0);
+      return;
+    }
+    if (t.readyState < t.HAVE_CURRENT_DATA) return;
+    const f = this._renderer.gl;
+    this._texture === null && (this._texture = h.createTexture(f, { auto: !1, wrap: f.CLAMP_TO_EDGE })), f.bindTexture(f.TEXTURE_2D, this._texture), f.texImage2D(f.TEXTURE_2D, 0, f.RGBA, f.RGBA, f.UNSIGNED_BYTE, t), this._setSize(e, r);
+  }
+  /**
+   * @param {int} width - the frame width, in pixels.
+   * @param {int} height - the frame height, in pixels.
+   * @private
+   */
+  _setSize(t, e) {
+    this._textureSize[0] === t && this._textureSize[1] === e || (this._textureSize = [t, e], this._rotationCenter[0] = t / 2, this._rotationCenter[1] = e / 2, this.emit(m.Events.WasAltered));
+  }
+  /**
+   * @private
+   */
+  _deleteTexture() {
+    this._texture && (this._renderer.gl.deleteTexture(this._texture), this._texture = null);
+  }
+}
+class I {
   /**
    * A utility for creating and comparing axis-aligned rectangles.
    * Rectangles are always initialized to the "largest possible rectangle";
@@ -7379,7 +7448,7 @@ class m {
    *                            a or b if you want to overwrite one)
    * @returns {Rectangle} resulting rectangle
    */
-  static intersect(t, e, r = new m()) {
+  static intersect(t, e, r = new I()) {
     return r.left = Math.max(t.left, e.left), r.right = Math.min(t.right, e.right), r.top = Math.min(t.top, e.top), r.bottom = Math.max(t.bottom, e.bottom), r;
   }
   /**
@@ -7390,7 +7459,7 @@ class m {
    *                            a or b if you want to overwrite one)
    * @returns {Rectangle} resulting rectangle
    */
-  static union(t, e, r = new m()) {
+  static union(t, e, r = new I()) {
     return r.left = Math.min(t.left, e.left), r.right = Math.max(t.right, e.right), r.top = Math.max(t.top, e.top), r.bottom = Math.min(t.bottom, e.bottom), r;
   }
   /**
@@ -7408,14 +7477,14 @@ class m {
     return Math.abs(this.top - this.bottom);
   }
 }
-const Oe = ([x, t, e], r) => {
+const Ge = ([x, t, e], r) => {
   let f = 0;
   x /= 255, t /= 255, e /= 255;
   let E = 0;
   t < e && (E = t, t = e, e = E, f = -1), x < t && (E = x, x = t, t = E, f = -2 / 6 - f);
   const a = x - Math.min(t, e), u = Math.abs(f + (t - e) / (6 * a + Number.EPSILON)), R = a / (x + Number.EPSILON), T = x;
   return r[0] = u, r[1] = R, r[2] = T, r;
-}, Ge = ([x, t, e], r) => {
+}, ke = ([x, t, e], r) => {
   if (t === 0)
     return r[0] = r[1] = r[2] = e * 255 + 0.5, r;
   x %= 1;
@@ -7442,8 +7511,8 @@ const Oe = ([x, t, e], r) => {
       break;
   }
   return r[0] = T * 255 + 0.5, r[1] = _ * 255 + 0.5, r[2] = L * 255 + 0.5, r;
-}, H = 0.5, z = 0.5, ke = [0, 0, 0];
-class ut {
+}, H = 0.5, z = 0.5, Fe = [0, 0, 0];
+class Tt {
   /**
    * Transform a color in-place given the drawable's effect uniforms.  Will apply
    * Ghost and Color and Brightness effects.
@@ -7461,8 +7530,8 @@ class ut {
     if (a || u) {
       const R = e[3] / 255;
       if (e[0] /= R, e[1] /= R, e[2] /= R, a) {
-        const T = Oe(e, ke), _ = 0.11 / 2, L = 0.09;
-        T[2] < _ ? (T[0] = 0, T[1] = 1, T[2] = _) : T[1] < L && (T[0] = 0, T[1] = L), T[0] = E.u_color + T[0] + 1, Ge(T, e);
+        const T = Ge(e, Fe), _ = 0.11 / 2, L = 0.09;
+        T[2] < _ ? (T[0] = 0, T[1] = 1, T[2] = _) : T[1] < L && (T[0] = 0, T[1] = L), T[0] = E.u_color + T[0] + 1, ke(T, e);
       }
       if (u) {
         const T = E.u_brightness * 255;
@@ -7497,11 +7566,11 @@ class ut {
     return r;
   }
 }
-var Pt = { exports: {} }, vt = { exports: {} };
-function Tt() {
+var vt = { exports: {} }, wt = { exports: {} };
+function _t() {
   this._events = {};
 }
-Tt.prototype = {
+_t.prototype = {
   on: function(x, t) {
     this._events || (this._events = {});
     var e = this._events;
@@ -7536,15 +7605,15 @@ Tt.prototype = {
     return r.cb = t, this.on(x, r), this;
   }
 };
-Tt.mixin = function(x) {
-  var t = Tt.prototype, e;
+_t.mixin = function(x) {
+  var t = _t.prototype, e;
   for (e in t)
     t.hasOwnProperty(e) && (x.prototype[e] = t[e]);
 };
-var Fe = Tt, He = Fe;
+var He = _t, ze = He;
 function G() {
 }
-He.mixin(G);
+ze.mixin(G);
 G.prototype.write = function(x, t, e) {
   this.emit("item", x, t, e);
 };
@@ -7583,29 +7652,29 @@ G.mixin = function(x) {
   for (e in t)
     t.hasOwnProperty(e) && (x.prototype[e] = t[e]);
 };
-var F = G, ze = F, _t = { debug: 1, info: 2, warn: 3, error: 4 };
+var F = G, We = F, Lt = { debug: 1, info: 2, warn: 3, error: 4 };
 function j() {
   this.enabled = !0, this.defaultResult = !0, this.clear();
 }
-ze.mixin(j);
+We.mixin(j);
 j.prototype.allow = function(x, t) {
-  return this._white.push({ n: x, l: _t[t] }), this;
+  return this._white.push({ n: x, l: Lt[t] }), this;
 };
 j.prototype.deny = function(x, t) {
-  return this._black.push({ n: x, l: _t[t] }), this;
+  return this._black.push({ n: x, l: Lt[t] }), this;
 };
 j.prototype.clear = function() {
   return this._white = [], this._black = [], this;
 };
-function ri(x, t) {
+function ni(x, t) {
   return x.n.test ? x.n.test(t) : x.n == t;
 }
 j.prototype.test = function(x, t) {
   var e, r = Math.max(this._white.length, this._black.length);
   for (e = 0; e < r; e++) {
-    if (this._white[e] && ri(this._white[e], x) && _t[t] >= this._white[e].l)
+    if (this._white[e] && ni(this._white[e], x) && Lt[t] >= this._white[e].l)
       return !0;
-    if (this._black[e] && ri(this._black[e], x) && _t[t] <= this._black[e].l)
+    if (this._black[e] && ni(this._black[e], x) && Lt[t] <= this._black[e].l)
       return !1;
   }
   return this.defaultResult;
@@ -7614,9 +7683,9 @@ j.prototype.write = function(x, t, e) {
   if (!this.enabled || this.test(x, t))
     return this.emit("item", x, t, e);
 };
-var We = j;
+var je = j;
 (function(x, t) {
-  var e = F, r = We, f = new e(), E = Array.prototype.slice;
+  var e = F, r = je, f = new e(), E = Array.prototype.slice;
   t = x.exports = function(u) {
     var R = function() {
       return f.write(u, void 0, E.call(arguments)), R;
@@ -7637,8 +7706,8 @@ var We = j;
   }, t.Transform = e, t.Filter = r, t.suggest = new r(), t.enable = function() {
     return t.defaultFormatter ? f.pipe(t.suggest).pipe(t.defaultFormatter).pipe(t.defaultBackend) : f.pipe(t.suggest).pipe(t.defaultBackend);
   };
-})(vt, vt.exports);
-var je = vt.exports, ni = {
+})(wt, wt.exports);
+var $e = wt.exports, fi = {
   black: "#000",
   red: "#c23621",
   green: "#25bc26",
@@ -7649,38 +7718,38 @@ var je = vt.exports, ni = {
   gray: "#808080",
   purple: "#708"
 };
-function $e(x, t) {
-  return t ? "color: #fff; background: " + ni[x] + ";" : "color: " + ni[x] + ";";
+function qe(x, t) {
+  return t ? "color: #fff; background: " + fi[x] + ";" : "color: " + fi[x] + ";";
 }
-var Vi = $e, qe = F, Ut = Vi, Ze = { debug: ["cyan"], info: ["purple"], warn: ["yellow", !0], error: ["red", !0] }, Wt = new qe();
-Wt.write = function(x, t, e) {
-  var r = console.log;
-  console[t] && console[t].apply && (r = console[t], r.apply(console, ["%c" + x + " %c" + t, Ut("gray"), Ut.apply(Ut, Ze[t])].concat(e)));
-};
-Wt.pipe = function() {
-};
-var Je = Wt, Ye = F, ft = Vi, fi = { debug: ["gray"], info: ["purple"], warn: ["yellow", !0], error: ["red", !0] }, jt = new Ye();
+var pi = qe, Ze = F, gt = pi, Je = { debug: ["cyan"], info: ["purple"], warn: ["yellow", !0], error: ["red", !0] }, jt = new Ze();
 jt.write = function(x, t, e) {
+  var r = console.log;
+  console[t] && console[t].apply && (r = console[t], r.apply(console, ["%c" + x + " %c" + t, gt("gray"), gt.apply(gt, Je[t])].concat(e)));
+};
+jt.pipe = function() {
+};
+var Ye = jt, Qe = F, st = pi, si = { debug: ["gray"], info: ["purple"], warn: ["yellow", !0], error: ["red", !0] }, $t = new Qe();
+$t.write = function(x, t, e) {
   var r = console.log;
   t != "debug" && console[t] && (r = console[t]);
   var f = 0;
   if (t != "info") {
     for (; f < e.length && typeof e[f] == "string"; f++)
       ;
-    r.apply(console, ["%c" + x + " " + e.slice(0, f).join(" "), ft.apply(ft, fi[t])].concat(e.slice(f)));
+    r.apply(console, ["%c" + x + " " + e.slice(0, f).join(" "), st.apply(st, si[t])].concat(e.slice(f)));
   } else
-    r.apply(console, ["%c" + x, ft.apply(ft, fi[t])].concat(e));
+    r.apply(console, ["%c" + x, st.apply(st, si[t])].concat(e));
 };
-jt.pipe = function() {
+$t.pipe = function() {
 };
-var Qe = jt, ce = F, oe = /\n+$/, tt = new ce();
+var ce = $t, oe = F, de = /\n+$/, tt = new oe();
 tt.write = function(x, t, e) {
   var r = e.length - 1;
   if (!(typeof console == "undefined" || !console.log)) {
     if (console.log.apply)
       return console.log.apply(console, [x, t].concat(e));
     if (JSON && JSON.stringify) {
-      e[r] && typeof e[r] == "string" && (e[r] = e[r].replace(oe, ""));
+      e[r] && typeof e[r] == "string" && (e[r] = e[r].replace(de, ""));
       try {
         for (r = 0; r < e.length; r++)
           e[r] = JSON.stringify(e[r]);
@@ -7691,12 +7760,12 @@ tt.write = function(x, t, e) {
   }
 };
 tt.formatters = ["color", "minilog"];
-tt.color = Je;
-tt.minilog = Qe;
-var de = tt, gt, si;
-function tr() {
-  if (si) return gt;
-  si = 1;
+tt.color = Ye;
+tt.minilog = ce;
+var tr = tt, Nt, Ei;
+function ir() {
+  if (Ei) return Nt;
+  Ei = 1;
   var x = F, t = [], e = new x();
   return e.write = function(r, f, E) {
     t.push([r, f, E]);
@@ -7704,12 +7773,12 @@ function tr() {
     return t;
   }, e.empty = function() {
     t = [];
-  }, gt = e, gt;
+  }, Nt = e, Nt;
 }
-var Nt, Ei;
-function ir() {
-  if (Ei) return Nt;
-  Ei = 1;
+var Dt, xi;
+function er() {
+  if (xi) return Dt;
+  xi = 1;
   var x = F, t = !1, e = new x();
   return e.write = function(r, f, E) {
     if (!(typeof window == "undefined" || typeof JSON == "undefined" || !JSON.stringify || !JSON.parse))
@@ -7717,12 +7786,12 @@ function ir() {
         t || (t = window.localStorage.minilog ? JSON.parse(window.localStorage.minilog) : []), t.push([(/* @__PURE__ */ new Date()).toString(), r, f, E]), window.localStorage.minilog = JSON.stringify(t);
       } catch (a) {
       }
-  }, Nt = e, Nt;
+  }, Dt = e, Dt;
 }
-var Dt, xi;
-function er() {
-  if (xi) return Dt;
-  xi = 1;
+var Vt, ai;
+function rr() {
+  if (ai) return Vt;
+  ai = 1;
   var x = F, t = (/* @__PURE__ */ new Date()).valueOf().toString(36);
   function e(r) {
     this.url = r.url || "", this.cache = [], this.timer = null, this.interval = r.interval || 30 * 1e3, this.enabled = !0, this.jQuery = window.jQuery, this.extras = {};
@@ -7763,10 +7832,10 @@ function er() {
     typeof window != "undefined" && setTimeout(function() {
       e.jQueryWait(r);
     }, 200);
-  }, Dt = e, Dt;
+  }, Vt = e, Vt;
 }
 (function(x, t) {
-  var e = je, r = e.enable, f = e.disable, E = typeof navigator != "undefined" && /chrome/i.test(navigator.userAgent), a = de;
+  var e = $e, r = e.enable, f = e.disable, E = typeof navigator != "undefined" && /chrome/i.test(navigator.userAgent), a = tr;
   if (e.defaultBackend = E ? a.minilog : a, typeof window != "undefined") {
     try {
       e.enable(JSON.parse(window.localStorage.minilogSettings));
@@ -7792,18 +7861,18 @@ function er() {
     }
     return this;
   }, t = x.exports = e, t.backends = {
-    array: tr(),
+    array: ir(),
     browser: e.defaultBackend,
-    localStorage: ir(),
-    jQuery: er()
+    localStorage: er(),
+    jQuery: rr()
   };
-})(Pt, Pt.exports);
-var rr = Pt.exports;
-const pi = /* @__PURE__ */ Xt(rr);
-pi.enable();
-const Q = pi("scratch-render"), nr = h.v3.create(), ai = 1e-6, Vt = (x, t) => {
-  const e = nr, r = t[0], f = t[1], E = x._inverseMatrix, a = r * E[3] + f * E[7] + E[15];
-  return e[0] = 0.5 - (r * E[0] + f * E[4] + E[12]) / a, e[1] = (r * E[1] + f * E[5] + E[13]) / a + 0.5, Math.abs(e[0]) < ai && (e[0] = 0), Math.abs(e[1]) < ai && (e[1] = 0), x.enabledEffects !== 0 && e[0] >= 0 && e[0] < 1 && e[1] >= 0 && e[1] < 1 && ut.transformPoint(x, e, e), e;
+})(vt, vt.exports);
+var nr = vt.exports;
+const mi = /* @__PURE__ */ Mt(nr);
+mi.enable();
+const Q = mi("scratch-render"), fr = h.v3.create(), li = 1e-6, pt = (x, t) => {
+  const e = fr, r = t[0], f = t[1], E = x._inverseMatrix, a = r * E[3] + f * E[7] + E[15];
+  return e[0] = 0.5 - (r * E[0] + f * E[4] + E[12]) / a, e[1] = (r * E[1] + f * E[5] + E[13]) / a + 0.5, Math.abs(e[0]) < li && (e[0] = 0), Math.abs(e[1]) < li && (e[1] = 0), x.enabledEffects !== 0 && e[0] >= 0 && e[0] < 1 && e[1] >= 0 && e[1] < 1 && Tt.transformPoint(x, e, e), e;
 };
 class o {
   /**
@@ -7861,7 +7930,7 @@ class o {
    * @param {Skin} newSkin - A new Skin for this Drawable.
    */
   set skin(t) {
-    this._skin !== t && (this._skin && this._skin.removeListener(P.Events.WasAltered, this._skinWasAltered), this._skin = t, this._skin && this._skin.addListener(P.Events.WasAltered, this._skinWasAltered), this._skinWasAltered());
+    this._skin !== t && (this._skin && this._skin.removeListener(m.Events.WasAltered, this._skinWasAltered), this._skin = t, this._skin && this._skin.addListener(m.Events.WasAltered, this._skinWasAltered), this._skinWasAltered());
   }
   /**
    * @returns {Array<number>} the current scaling percentages applied to this Drawable. [100,100] is normal size.
@@ -7997,10 +8066,10 @@ class o {
     return !1;
   }
   _isTouchingNearest(t) {
-    return this.skin.isTouchingNearest(Vt(this, t));
+    return this.skin.isTouchingNearest(pt(this, t));
   }
   _isTouchingLinear(t) {
-    return this.skin.isTouchingLinear(Vt(this, t));
+    return this.skin.isTouchingLinear(pt(this, t));
   }
   /**
    * Get the precise bounds for a Drawable.
@@ -8015,7 +8084,7 @@ class o {
       throw new Error("Needs updated convex hull points before bounds calculation.");
     this._transformDirty && this._calculateTransform();
     const e = this._getTransformedHullPoints();
-    return t = t || new m(), t.initFromPointsAABB(e), t;
+    return t = t || new I(), t.initFromPointsAABB(e), t;
   }
   /**
    * Get the precise bounds for the upper 8px slice of the Drawable.
@@ -8029,7 +8098,7 @@ class o {
       throw new Error("Needs updated convex hull points before bubble bounds calculation.");
     this._transformDirty && this._calculateTransform();
     const e = 8, r = this._getTransformedHullPoints(), f = Math.max.apply(null, r.map((a) => a[1])), E = r.filter((a) => a[1] > f - e);
-    return t = t || new m(), t.initFromPointsAABB(E), t;
+    return t = t || new I(), t.initFromPointsAABB(E), t;
   }
   /**
    * Get the rough axis-aligned bounding box for the Drawable.
@@ -8044,7 +8113,7 @@ class o {
   getAABB(t) {
     this._transformDirty && this._calculateTransform();
     const e = this._uniforms.u_modelMatrix;
-    return t = t || new m(), t.initFromModelMatrix(e), t;
+    return t = t || new I(), t.initFromModelMatrix(e), t;
   }
   /**
    * Return the best Drawable bounds possible without performing graphics queries.
@@ -8103,7 +8172,7 @@ class o {
    * @returns {Array<number>} An array of [r,g,b,a], each component in the range [0,1].
    */
   static color4fFromID(t) {
-    t -= I.ID_NONE;
+    t -= P.ID_NONE;
     const e = (t >> 0 & 255) / 255, r = (t >> 8 & 255) / 255, f = (t >> 16 & 255) / 255;
     return [e, r, f, 1];
   }
@@ -8118,7 +8187,7 @@ class o {
    */
   static color3bToID(t, e, r) {
     let f;
-    return f = (t & 255) << 0, f |= (e & 255) << 8, f |= (r & 255) << 16, f + I.ID_NONE;
+    return f = (t & 255) << 0, f |= (e & 255) << 8, f |= (r & 255) << 16, f + P.ID_NONE;
   }
   /**
    * Sample a color from a drawable's texture.
@@ -8131,7 +8200,7 @@ class o {
    * @returns {Uint8ClampedArray} The dst object filled with the color4b
    */
   static sampleColor4b(t, e, r, f) {
-    const E = Vt(e, t);
+    const E = pt(e, t);
     if (E[0] < 0 || E[1] < 0 || E[0] > 1 || E[1] > 1)
       return r[0] = 0, r[1] = 0, r[2] = 0, r[3] = 0, r;
     const a = (
@@ -8139,14 +8208,14 @@ class o {
       // drawable.skin.useNearest(drawable._scale, drawable) ?
       e.skin._silhouette.colorAtNearest(E, r)
     );
-    return e.enabledEffects === 0 ? a : ut.transformColor(e, a, f);
+    return e.enabledEffects === 0 ? a : Tt.transformColor(e, a, f);
   }
 }
-const li = h.v3.create(), fr = new m(), sr = new m(), Er = new Uint8ClampedArray(4), J = new Uint8ClampedArray(4), xr = 4e4, st = [3, 3], ar = 2, Ri = 2048, lr = (x, t) => (
+const Ri = h.v3.create(), sr = new I(), Er = new I(), xr = new Uint8ClampedArray(4), J = new Uint8ClampedArray(4), ar = 4e4, Et = [3, 3], lr = 2, ui = 2048, Rr = (x, t) => (
   // has some non-alpha component to test against
   x[3] > 0 && (x[0] & 252) === (t[0] & 252) && (x[1] & 252) === (t[1] & 252) && (x[2] & 252) === (t[2] & 252)
-), pt = (x, t, e) => (x[0] & 248) === (t[e + 0] & 248) && (x[1] & 248) === (t[e + 1] & 248) && (x[2] & 240) === (t[e + 2] & 240), ui = 15;
-class v extends Ti {
+), mt = (x, t, e) => (x[0] & 248) === (t[e + 0] & 248) && (x[1] & 248) === (t[e + 1] & 248) && (x[2] & 240) === (t[e + 2] & 240), Ti = 15;
+class v extends _i {
   /**
    * Check if this environment appears to support this renderer before attempting to create an instance.
    * Catching an exception from the constructor is also a valid way to test for (lack of) support.
@@ -8191,10 +8260,10 @@ class v extends Ti {
     const a = this._gl = v._getContext(t);
     if (!a)
       throw new Error("Could not get WebGL context: this browser or environment may not support WebGL.");
-    this._useGpuMode = v.UseGpuModes.Automatic, this._allDrawables = [], this._allSkins = [], this._drawList = [], this._groupOrdering = [], this._layerGroups = {}, this._nextDrawableId = I.ID_NONE + 1, this._nextSkinId = I.ID_NONE + 1, this._projection = h.m4.identity(), this._shaderManager = new B(a), this._tempCanvas = document.createElement("canvas"), this._regionId = null, this._exitRegion = null, this._backgroundDrawRegionId = {
+    this._useGpuMode = v.UseGpuModes.Automatic, this._allDrawables = [], this._allSkins = [], this._drawList = [], this._groupOrdering = [], this._layerGroups = {}, this._nextDrawableId = P.ID_NONE + 1, this._nextSkinId = P.ID_NONE + 1, this._projection = h.m4.identity(), this._shaderManager = new B(a), this._tempCanvas = document.createElement("canvas"), this._regionId = null, this._exitRegion = null, this._backgroundDrawRegionId = {
       enter: () => this._enterDrawBackground(),
       exit: () => this._exitDrawBackground()
-    }, this._snapshotCallbacks = [], this._backgroundColor4f = [0, 0, 0, 1], this._backgroundColor3b = new Uint8ClampedArray(3), this._createGeometry(), this.on(I.Events.NativeSizeChanged, this.onNativeSizeChanged), this.setBackgroundColor(1, 1, 1), this.setStageSize(e || -240, r || 240, f || -180, E || 180), this.resize(this._nativeSize[0], this._nativeSize[1]), a.disable(a.DEPTH_TEST), a.enable(a.BLEND), a.blendFunc(a.ONE, a.ONE_MINUS_SRC_ALPHA);
+    }, this._snapshotCallbacks = [], this._backgroundColor4f = [0, 0, 0, 1], this._backgroundColor3b = new Uint8ClampedArray(3), this._createGeometry(), this.on(P.Events.NativeSizeChanged, this.onNativeSizeChanged), this.setBackgroundColor(1, 1, 1), this.setStageSize(e || -240, r || 240, f || -180, E || 180), this.resize(this._nativeSize[0], this._nativeSize[1]), a.disable(a.DEPTH_TEST), a.enable(a.BLEND), a.blendFunc(a.ONE, a.ONE_MINUS_SRC_ALPHA);
   }
   /**
    * @returns {WebGLRenderingContext} the WebGL rendering context associated with this renderer.
@@ -8267,7 +8336,7 @@ class v extends Ti {
    * @fires RenderWebGL#event:NativeSizeChanged
    */
   _setNativeSize(t, e) {
-    this._nativeSize = [t, e], this.emit(I.Events.NativeSizeChanged, { newSize: this._nativeSize });
+    this._nativeSize = [t, e], this.emit(P.Events.NativeSizeChanged, { newSize: this._nativeSize });
   }
   /**
    * Create a new bitmap skin from a snapshot of the provided bitmap data.
@@ -8289,7 +8358,7 @@ class v extends Ti {
    * @returns {!int} the ID for the new skin.
    */
   createSVGSkin(t, e) {
-    const r = this._nextSkinId++, f = new ht(r, this);
+    const r = this._nextSkinId++, f = new Ct(r, this);
     return f.setSVG(t, e), this._allSkins[r] = f, r;
   }
   /**
@@ -8297,8 +8366,16 @@ class v extends Ti {
    * @returns {!int} the ID for the new skin.
    */
   createPenSkin() {
-    const t = this._nextSkinId++, e = new yi(t, this);
+    const t = this._nextSkinId++, e = new Oi(t, this);
     return this._allSkins[t] = e, t;
+  }
+  /**
+   * Create a new VideoSkin, which shows the current frame of a video and is never touched.
+   * @returns {!int} the ID for the new skin.
+   */
+  createVideoSkin() {
+    const t = this._nextSkinId++;
+    return this._allSkins[t] = new ft(t, this), t;
   }
   /**
    * Create a new SVG skin using the text bubble svg creator. The rotation center
@@ -8320,11 +8397,11 @@ class v extends Ti {
    * skin will be used
    */
   updateSVGSkin(t, e, r) {
-    if (this._allSkins[t] instanceof ht) {
+    if (this._allSkins[t] instanceof Ct) {
       this._allSkins[t].setSVG(e, r);
       return;
     }
-    const f = new ht(t, this);
+    const f = new Ct(t, this);
     f.setSVG(e, r), this._reskin(t, f);
   }
   /**
@@ -8342,6 +8419,19 @@ class v extends Ti {
     }
     const E = new c(t, this);
     E.setBitmap(e, r, f), this._reskin(t, E);
+  }
+  /**
+   * Update an existing video skin, or create a video skin if the previous skin was not video.
+   * @param {!int} skinId the ID for the skin to change.
+   * @param {?HTMLVideoElement} video - the video to show, or null to clear the skin.
+   */
+  updateVideoSkin(t, e) {
+    if (this._allSkins[t] instanceof ft) {
+      this._allSkins[t].setVideo(e);
+      return;
+    }
+    const r = new ft(t, this);
+    r.setVideo(e), this._reskin(t, r);
   }
   _reskin(t, e) {
     const r = this._allSkins[t];
@@ -8589,7 +8679,7 @@ class v extends Ti {
   isTouchingColor(t, e, r) {
     const f = this._candidatesTouching(t, this._visibleDrawList);
     let E;
-    if (pt(e, this._backgroundColor3b, 0)) {
+    if (mt(e, this._backgroundColor3b, 0)) {
       if (E = this._touchingBounds(t), E === null) return !1;
     } else {
       if (f.length === 0)
@@ -8598,14 +8688,14 @@ class v extends Ti {
     }
     const a = this._getMaxPixelsForCPU(), u = this._debugCanvas && this._debugCanvas.getContext("2d");
     u && (this._debugCanvas.width = E.width, this._debugCanvas.height = E.height), E.width * E.height * (f.length + 1) >= a && this._isTouchingColorGpuStart(t, f.map(({ id: S }) => S).reverse(), E, e, r);
-    const R = this._allDrawables[t], T = li, _ = Er, L = !!r;
+    const R = this._allDrawables[t], T = Ri, _ = xr, L = !!r;
     R.updateCPURenderAttributes();
     const b = ~B.EFFECT_INFO.ghost.mask;
     for (let S = E.bottom; S <= E.top; S++) {
       if (E.width * (S - E.bottom) * (f.length + 1) >= a)
         return this._isTouchingColorGpuFin(E, e, S - E.bottom);
       for (let A = E.left; A <= E.right; A++)
-        if (T[1] = S, T[0] = A, (L ? lr(o.sampleColor4b(T, R, _, b), r) : R.isTouching(T)) && (v.sampleColor3b(T, f, _), u && (u.fillStyle = `rgb(${_[0]},${_[1]},${_[2]})`, u.fillRect(A - E.left, E.bottom - S, 1, 1)), pt(_, e, 0)))
+        if (T[1] = S, T[0] = A, (L ? Rr(o.sampleColor4b(T, R, _, b), r) : R.isTouching(T)) && (v.sampleColor3b(T, f, _), u && (u.fillStyle = `rgb(${_[0]},${_[1]},${_[2]})`, u.fillRect(A - E.left, E.bottom - S, 1, 1)), mt(_, e, 0)))
           return !0;
     }
     return !1;
@@ -8618,7 +8708,7 @@ class v extends Ti {
         return 0;
       case v.UseGpuModes.Automatic:
       default:
-        return xr;
+        return ar;
     }
   }
   _enterDrawBackground() {
@@ -8638,7 +8728,7 @@ class v extends Ti {
     let R;
     E && (R = {
       u_colorMask: [E[0] / 255, E[1] / 255, E[2] / 255],
-      u_colorMaskTolerance: ar / 255
+      u_colorMaskTolerance: lr / 255
     });
     try {
       a.enable(a.STENCIL_TEST), a.stencilFunc(a.ALWAYS, 1, 1), a.stencilOp(a.KEEP, a.KEEP, a.REPLACE), a.colorMask(!1, !1, !1, !1), this._drawThese(
@@ -8673,7 +8763,7 @@ class v extends Ti {
       u.data.set(E), a.putImageData(u, 0, 0);
     }
     for (let a = 0; a < E.length; a += 4)
-      if (E[a + 3] !== 0 && pt(e, E, a))
+      if (E[a + 3] !== 0 && mt(e, E, a))
         return !0;
     return !1;
   }
@@ -8691,7 +8781,7 @@ class v extends Ti {
     );
     if (r.length === 0 || !this._allDrawables[t]._visible)
       return !1;
-    const f = this._candidatesBounds(r), E = this._allDrawables[t], a = li;
+    const f = this._candidatesBounds(r), E = this._allDrawables[t], a = Ri;
     E.updateCPURenderAttributes();
     for (let u = f.left; u <= f.right; u++) {
       a[0] = u;
@@ -8718,8 +8808,8 @@ class v extends Ti {
    */
   clientSpaceToScratchBounds(t, e, r = 1, f = 1) {
     const E = this._gl, a = this._nativeSize[0] / E.canvas.clientWidth, u = this._nativeSize[1] / E.canvas.clientHeight;
-    r *= a, f *= u, r = Math.max(1, Math.min(Math.round(r), st[0])), f = Math.max(1, Math.min(Math.round(f), st[1]));
-    const R = t * a - (r - 1) / 2, T = e * u + (f - 1) / 2, _ = r % 2 ? 0 : -0.5, L = f % 2 ? 0 : -0.5, b = new m();
+    r *= a, f *= u, r = Math.max(1, Math.min(Math.round(r), Et[0])), f = Math.max(1, Math.min(Math.round(f), Et[1]));
+    const R = t * a - (r - 1) / 2, T = e * u + (f - 1) / 2, _ = r % 2 ? 0 : -0.5, L = f % 2 ? 0 : -0.5, b = new I();
     return b.initFromBounds(
       Math.floor(this._xLeft + R + _),
       Math.floor(this._xLeft + R + _ + r - 1),
@@ -8784,8 +8874,8 @@ class v extends Ti {
             break;
           }
         }
-    u[I.ID_NONE] = 0;
-    let T = I.ID_NONE;
+    u[P.ID_NONE] = 0;
+    let T = P.ID_NONE;
     for (const _ in u)
       Object.prototype.hasOwnProperty.call(u, _) && u[_] > u[T] && (T = _);
     return Number(T);
@@ -8807,7 +8897,7 @@ class v extends Ti {
     const e = this._allDrawables[t];
     if (!e) throw new Error(`Could not extract drawable with ID ${t}; it does not exist`);
     this._doExitDrawRegion();
-    const r = this._nativeSize[0] * 0.5, f = this._nativeSize[1] * 0.5, E = e.getFastBounds(), a = this.canvas, u = a.width / this._nativeSize[0], R = new m();
+    const r = this._nativeSize[0] * 0.5, f = this._nativeSize[1] * 0.5, E = e.getFastBounds(), a = this.canvas, u = a.width / this._nativeSize[0], R = new I();
     R.initFromBounds(
       (E.left + r) * u,
       (E.right + r) * u,
@@ -8820,7 +8910,7 @@ class v extends Ti {
       f - R.top / u,
       f - R.bottom / u
     );
-    const T = this._gl, _ = T.getParameter(T.MAX_TEXTURE_SIZE), L = Math.min(Ri, R.width, _), b = Math.min(Ri, R.height, _), S = h.createFramebufferInfo(T, [{ format: T.RGBA }], L, b);
+    const T = this._gl, _ = T.getParameter(T.MAX_TEXTURE_SIZE), L = Math.min(ui, R.width, _), b = Math.min(ui, R.height, _), S = h.createFramebufferInfo(T, [{ format: T.RGBA }], L, b);
     try {
       h.bindFramebufferInfo(T, S), T.viewport(0, 0, L, b);
       const A = h.m4.ortho(
@@ -8876,7 +8966,7 @@ class v extends Ti {
     this._doExitDrawRegion();
     const f = Math.round(this._nativeSize[0] * (t / this._gl.canvas.clientWidth - 0.5)), E = Math.round(-this._nativeSize[1] * (e / this._gl.canvas.clientHeight - 0.5)), a = this._gl;
     h.bindFramebufferInfo(a, this._queryBufferInfo);
-    const u = new m();
+    const u = new I();
     u.initFromBounds(f - r, f + r, E - r, E + r);
     const R = f - u.left, T = u.top - E;
     a.viewport(0, 0, u.width, u.height);
@@ -8928,14 +9018,14 @@ class v extends Ti {
       const a = e[E];
       if (a !== t) {
         const u = this._allDrawables[a];
-        if (u.skin instanceof nt) continue;
+        if (u.skin instanceof nt || u.skin instanceof ft) continue;
         if (u.skin && u._visible) {
           u.updateCPURenderAttributes();
           const R = u.getFastBounds();
           R.snapToInt(), r.intersects(R) && f.push({
             id: a,
             drawable: u,
-            intersection: m.intersect(r, R)
+            intersection: I.intersect(r, R)
           });
         }
       }
@@ -8949,7 +9039,7 @@ class v extends Ti {
    * @return {Rectangle} the outer bounding box union
    */
   _candidatesBounds(t) {
-    return t.reduce((e, { intersection: r }) => e ? m.union(e, r, fr) : r, null);
+    return t.reduce((e, { intersection: r }) => e ? I.union(e, r, sr) : r, null);
   }
   /**
    * Update a drawable's skin.
@@ -9037,9 +9127,9 @@ class v extends Ti {
     const E = this._allDrawables[t];
     if (!E)
       return [r, f];
-    const a = r - E._position[0], u = f - E._position[1], R = E._skin.getFenceBounds(E, sr), T = Math.floor(Math.min(R.width, R.height) / 2), _ = this._xRight - Math.min(ui, T);
+    const a = r - E._position[0], u = f - E._position[1], R = E._skin.getFenceBounds(E, Er), T = Math.floor(Math.min(R.width, R.height) / 2), _ = this._xRight - Math.min(Ti, T);
     R.right + a < -_ ? r = Math.ceil(E._position[0] - (_ + R.right)) : R.left + a > _ && (r = Math.floor(E._position[0] + (_ - R.left)));
-    const L = this._yTop - Math.min(ui, T);
+    const L = this._yTop - Math.min(Ti, T);
     return R.top + u < -L ? f = Math.ceil(E._position[1] - (L + R.top)) : R.bottom + u > L && (f = Math.floor(E._position[1] + (L - R.bottom))), [r, f];
   }
   /**
@@ -9157,7 +9247,7 @@ class v extends Ti {
       { format: f.RGBA },
       { format: f.DEPTH_STENCIL }
     ];
-    this._pickBufferInfo || (this._pickBufferInfo = h.createFramebufferInfo(f, E, st[0], st[1])), this._queryBufferInfo ? h.resizeFramebufferInfo(f, this._queryBufferInfo, E, e, r) : this._queryBufferInfo = h.createFramebufferInfo(f, E, e, r);
+    this._pickBufferInfo || (this._pickBufferInfo = h.createFramebufferInfo(f, E, Et[0], Et[1])), this._queryBufferInfo ? h.resizeFramebufferInfo(f, this._queryBufferInfo, E, e, r) : this._queryBufferInfo = h.createFramebufferInfo(f, E, e, r);
   }
   /**
    * Enter a draw region.
@@ -9253,7 +9343,7 @@ class v extends Ti {
       _[1] = A / f;
       let C = 0;
       for (; C < r; C++)
-        if (_[0] = C / r, ut.transformPoint(e, _, L), e.skin.isTouchingLinear(L)) {
+        if (_[0] = C / r, Tt.transformPoint(e, _, L), e.skin.isTouchingLinear(L)) {
           b = [C, A];
           break;
         }
@@ -9261,7 +9351,7 @@ class v extends Ti {
         for (; R > 0 && !(E(a[R], a[R - 1], b) > 0); )
           --R;
         for (a[++R] = b, C = r - 1; C >= 0; C--)
-          if (_[0] = C / r, ut.transformPoint(e, _, L), e.skin.isTouchingLinear(L)) {
+          if (_[0] = C / r, Tt.transformPoint(e, _, L), e.skin.isTouchingLinear(L)) {
             b = [C, A];
             break;
           }
@@ -9274,7 +9364,7 @@ class v extends Ti {
     S.length = R + 1;
     for (let A = T; A >= 0; --A)
       S.push(u[A]);
-    return Ii(S, 1 / 0);
+    return Pi(S, 1 / 0);
   }
   /**
    * Sample a "final" color from an array of drawables at a given scratch space.
